@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Faith Adedeji. CRM and AI Automation for Real Estate Teams</title>
+<meta name="description" content="Faith Adedeji builds GoHighLevel systems that help real estate teams answer every lead in under a minute and turn more enquiries into showings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7; --paper2:#efe7d8; --card:#fffdf7; --ink:#141a16; --muted:#5c665e;
+  --line:#d8cfbc; --line2:#b9ad93; --accent:#e8490f; --accent-dark:#c53a08; --green:#17684a;
+  --green-bg:#e3eee4; --amber:#9a6a00; --radius:18px;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;padding-bottom:calc(var(--bottom-pad) + 76px)}
+@media(min-width:900px){body{padding-bottom:0}}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,241,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.mark{width:38px;height:38px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.02em;flex:none}
+.brand b{display:block;font-size:16px;line-height:1.1;letter-spacing:-.01em}
+.brand .brand-sub{display:block;font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+@media(max-width:640px){.brand .brand-sub{display:none}.topbar .btn.small{white-space:nowrap;padding:10px 14px;font-size:13.5px}}
+.topnav{display:none;gap:26px;font-size:14px;font-weight:600}
+.topnav a{text-decoration:none;padding:10px 2px}
+.topnav a:hover{color:var(--accent)}
+@media(min-width:900px){.topnav{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:16px;border:1px solid var(--accent);border-radius:999px;transition:background .15s,transform .15s;text-align:center}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{transform:scale(.98)}
+.btn.small{min-height:44px;padding:10px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn .arr{font-family:"IBM Plex Mono",monospace;font-weight:500}
+
+/* hero blueprint grid */
+.hero{position:relative;border-bottom:1px solid var(--ink);overflow:hidden;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+ background-size:56px 56px;background-position:center top}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,241,231,.25),var(--paper) 92%)}
+.hero-in{position:relative;padding-top:52px;padding-bottom:64px;display:grid;gap:48px}
+@media(min-width:980px){.hero-in{grid-template-columns:1.08fr .92fr;padding-top:76px;padding-bottom:88px;align-items:center}}
+.status{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--ink);background:var(--card);padding:8px 14px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg);flex:none}
+h1{font-size:clamp(44px,9vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:26px 0 0}
+h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;letter-spacing:-.02em;color:var(--accent)}
+.lede{font-size:clamp(18px,2.4vw,21px);line-height:1.55;color:#333b35;max-width:34em;margin:26px 0 0}
+.lede p{margin:0 0 14px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-cta .btn{flex:1 1 260px}
+@media(min-width:640px){.hero-cta .btn{flex:0 1 auto}}
+.micro{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.7}
+.proofrow{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);background:var(--card);margin-top:38px}
+.proofrow div{padding:16px 14px;border-right:1px solid var(--line)}
+.proofrow div:last-child{border-right:0}
+.proofrow b{display:block;font-size:clamp(20px,3.4vw,30px);letter-spacing:-.03em;line-height:1}
+.proofrow span{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45}
+
+/* phone sim */
+.sim{position:relative}
+.sim-tag{position:absolute;top:-14px;left:18px;z-index:3;background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:7px 12px}
+.phone{background:var(--card);border:1.5px solid var(--ink);border-radius:30px;padding:20px 18px 18px;box-shadow:14px 14px 0 rgba(20,26,22,.12)}
+.phone-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line2);padding-bottom:14px;margin-bottom:16px}
+.phone-head b{font-size:15px}
+.phone-head span{display:block;font-size:12px;color:var(--muted)}
+.clock{font-family:"IBM Plex Mono",monospace;text-align:right}
+.clock b{font-size:26px;letter-spacing:-.02em;color:var(--accent)}
+.clock span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.feed{display:grid;gap:12px;min-height:318px;align-content:start}
+.msg{max-width:88%;padding:13px 15px;border-radius:16px;font-size:14.5px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.msg.show{opacity:1;transform:none}
+.msg small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;opacity:.75}
+.msg.in{background:var(--paper2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.out{background:var(--ink);color:#f4efe2;justify-self:end;border-bottom-right-radius:4px}
+.msg.alert{background:var(--green-bg);border:1px solid var(--green);color:#123c2a;max-width:100%}
+.msg.alert small{color:var(--green);opacity:1}
+.sim-foot{margin-top:18px;display:grid;gap:12px}
+.progress{height:6px;background:var(--paper2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s linear}
+.sim-btn{width:100%}
+.sim-note{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.msg{transform:none}}
+
+/* sections */
+section{padding:72px 0}
+@media(min-width:900px){section{padding:96px 0}}
+.sec-head{display:grid;gap:18px;margin-bottom:44px}
+@media(min-width:900px){.sec-head{grid-template-columns:120px 1fr;gap:32px}}
+.sec-no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.08em;padding-top:10px}
+.sec-no::after{content:"";display:block;width:44px;height:2px;background:var(--accent);margin-top:12px}
+h2{font-size:clamp(32px,5.4vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:900;margin:0;max-width:16em}
+h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
+.sec-sub{font-size:17.5px;color:#3c453f;max-width:38em;margin:16px 0 0}
+.sec-sub p{margin:0 0 12px}
+
+/* leaks */
+.leaks{border-top:1.5px solid var(--ink)}
+.leak{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:26px 4px;border-bottom:1px solid var(--line2);align-items:start}
+@media(min-width:900px){.leak{grid-template-columns:90px 1fr 1fr;gap:32px;padding:30px 8px}}
+.leak-no{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;color:var(--accent);border:1px solid var(--accent);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.leak h3{margin:4px 0 8px;font-size:21px;letter-spacing:-.02em}
+.leak p{margin:0;color:#454f47;max-width:34em}
+.leak .fix{font-size:15px}
+.leak .fix b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin-bottom:6px}
+@media(max-width:899px){.leak .fix{grid-column:2}}
+
+/* demos */
+.demos-sec{background:var(--ink);color:#f2ecdd}
+.demos-sec .sec-sub{color:#c9c2ae}
+.demo-tabs{display:grid;gap:10px;margin-bottom:0}
+@media(min-width:900px){.demo-tabs{grid-template-columns:repeat(3,1fr)}}
+.demo-tab{text-align:left;background:transparent;color:#f2ecdd;border:1px solid #4a534c;padding:20px;min-height:96px;border-radius:14px 14px 0 0}
+.demo-tab small{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#a9b3a4;display:block;margin-bottom:8px}
+.demo-tab b{font-size:19px;letter-spacing:-.015em;line-height:1.25;display:block}
+.demo-tab[aria-selected="true"]{background:#f6f1e7;color:var(--ink);border-color:#f6f1e7}
+.demo-tab[aria-selected="true"] small{color:var(--accent)}
+.demo-panel{background:#f6f1e7;color:var(--ink);border-radius:0 0 18px 18px;padding:28px 22px 34px}
+@media(min-width:900px){.demo-panel{padding:44px}}
+.demo-label{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:var(--accent);color:#fff;padding:6px 11px;border-radius:999px;margin-bottom:18px}
+.demo-grid{display:grid;gap:36px}
+@media(min-width:980px){.demo-grid{grid-template-columns:1fr 1fr;gap:52px}}
+.demo-panel h3{font-size:clamp(26px,4vw,36px);letter-spacing:-.025em;line-height:1.12;margin:0 0 16px}
+.demo-panel p{color:#3c453f;margin:0 0 14px;font-size:16.5px}
+.demo-panel h4{font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:28px 0 12px;color:var(--accent)}
+.gets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gets li{padding-left:30px;position:relative;color:#333b35}
+.gets li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;background:var(--green);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.flow{display:grid;gap:0}
+.flow-step{display:grid;grid-template-columns:44px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.flow-step:last-child{padding-bottom:0}
+.flow-step::before{content:"";position:absolute;left:21px;top:46px;bottom:2px;width:2px;background:var(--line2)}
+.flow-step:last-child::before{display:none}
+.flow-dot{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;z-index:1;transition:background .2s,color .2s}
+.flow-step.on .flow-dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-step b{display:block;font-size:17px;padding-top:9px}
+.flow-step p{font-size:15px;margin:4px 0 0}
+.walk{margin-top:26px;border:1px dashed var(--line2);background:var(--card);padding:18px;border-radius:14px}
+.walk p{font-size:15px;margin:0 0 14px;min-height:48px}
+.walk-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.walk-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+.cta-band{margin-top:52px;border:1px solid #4a534c;padding:30px 24px;display:grid;gap:20px;border-radius:18px}
+@media(min-width:900px){.cta-band{grid-template-columns:1fr auto;align-items:center;padding:36px 40px}}
+.cta-band h3{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}
+.cta-band p{margin:0;color:#c9c2ae;max-width:36em}
+
+/* checker */
+.checker{display:grid;gap:36px}
+@media(min-width:980px){.checker{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
+.q{border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:22px;margin-bottom:14px}
+.q p{margin:0 0 16px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.q p span{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:13px;display:block;margin-bottom:7px;font-weight:600}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opts button{min-height:52px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;font-weight:700;font-size:15px;padding:10px}
+.q-opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.score-card{position:sticky;top:92px;background:var(--ink);color:#f2ecdd;border-radius:20px;padding:32px 28px}
+.score-card small{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:#a9b3a4}
+.score-big{font-size:76px;font-weight:900;letter-spacing:-.04em;line-height:1;margin:16px 0 4px}
+.score-big span{color:var(--accent)}
+.score-bar{display:flex;gap:6px;margin:20px 0}
+.score-bar i{flex:1;height:10px;background:#39423b;border-radius:99px}
+.score-bar i.on{background:var(--accent)}
+.score-card p{color:#d8d0ba;margin:0 0 14px}
+.score-card .btn{width:100%;margin-top:10px}
+.score-note{font-size:13px;color:#a9b3a4;margin-top:16px!important}
+
+/* process */
+.steps{display:grid;gap:14px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,1fr)}}
+.step{border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:24px 20px;position:relative}
+.step .n{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent)}
+.step h3{font-size:19px;margin:34px 0 10px;letter-spacing:-.015em}
+.step p{margin:0;color:#454f47;font-size:15px}
+.step:first-child{background:var(--green-bg);border-color:var(--green)}
+.step .tag{position:absolute;top:20px;right:16px;font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;background:var(--green);color:#fff;padding:4px 8px;border-radius:99px}
+
+/* pricing */
+.pricing-sec{background:var(--paper2);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.plans{display:grid;gap:18px;align-items:stretch}
+@media(min-width:980px){.plans{grid-template-columns:1.25fr 1fr 1fr 1fr}}
+.plan{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column}
+.plan.featured{border:2px solid var(--ink);box-shadow:10px 10px 0 rgba(20,26,22,.14);position:relative}
+.plan .rec{position:absolute;top:-15px;left:24px;background:var(--accent);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.09em;padding:7px 13px;border-radius:999px}
+.plan h3{margin:6px 0 6px;font-size:22px;letter-spacing:-.02em}
+.plan .for{color:var(--muted);font-size:14.5px;margin:0 0 22px}
+.price{font-size:48px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.price small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.list-price{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:9px}
+.list-price s{color:var(--accent)}
+.plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px;font-size:15px;color:#333b35}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.plan .btn{margin-top:auto;width:100%}
+.founding{margin-top:34px;border:1.5px dashed var(--accent);background:#fdf3ec;border-radius:18px;padding:28px 26px;display:grid;gap:14px}
+@media(min-width:900px){.founding{grid-template-columns:auto 1fr;gap:28px;align-items:start;padding:34px 38px}}
+.founding .stamp{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:600;color:var(--accent);border:1.5px solid var(--accent);padding:10px 14px;border-radius:8px;transform:rotate(-2deg);text-align:center;line-height:1.6}
+.founding h3{margin:0 0 10px;font-size:23px;letter-spacing:-.02em}
+.founding p{margin:0 0 12px;color:#45403a;max-width:52em}
+.founding p:last-child{margin-bottom:0}
+
+/* faq */
+.faq{border-top:1.5px solid var(--ink);max-width:860px}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:19px;font-weight:800;letter-spacing:-.015em;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:400;color:var(--accent);flex:none;width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 4px 26px;color:#3c453f;max-width:44em;font-size:16.5px}
+.faq .a p{margin:0 0 12px}
+.faq .a p:last-child{margin-bottom:0}
+
+/* final */
+.final{background:var(--ink);color:#f2ecdd;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(242,236,221,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,236,221,.07) 1px,transparent 1px);background-size:56px 56px}
+.final-in{position:relative;display:grid;gap:44px}
+@media(min-width:980px){.final-in{grid-template-columns:1.1fr .9fr;align-items:center}}
+.final h2{color:#f6f1e7}
+.final .sec-sub{color:#c9c2ae}
+.leave{border:1px solid #4a534c;border-radius:18px;padding:30px 28px;background:rgba(246,241,231,.04)}
+.leave h3{margin:0 0 20px;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#a9b3a4;font-weight:600}
+.leave ol{margin:0;padding:0;list-style:none;counter-reset:lv;display:grid;gap:18px}
+.leave li{counter-increment:lv;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.leave li::before{content:counter(lv);width:36px;height:36px;border:1px solid var(--accent);color:#ff8a5c;border-radius:50%;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.leave b{display:block;font-size:17px;margin-bottom:3px}
+.leave span{color:#c9c2ae;font-size:15px}
+footer{border-top:1px solid #39423b;background:var(--ink);color:#a9b3a4;padding:34px 0 calc(34px + var(--bottom-pad));font-size:14px}
+@media(min-width:900px){footer{padding-bottom:34px}}
+.foot-in{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between;align-items:center}
+.foot-in a{color:#f2ecdd;font-weight:700;text-decoration:none;padding:10px 0;display:inline-block}
+.foot-in a:hover{color:#ff8a5c}
+
+/* sticky mobile bar */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(246,241,231,.97);border-top:1.5px solid var(--ink);padding:12px 16px calc(12px + var(--bottom-pad));display:flex;gap:12px;align-items:center}
+.stickybar .txt{flex:1;min-width:0}
+.stickybar b{display:block;font-size:14.5px;line-height:1.25}
+.stickybar span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.stickybar .btn{flex:none;min-height:50px;padding:12px 20px}
+@media(min-width:900px){.stickybar{display:none}}
+@media(max-width:420px){.stickybar .txt{display:none}.stickybar .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Faith Adedeji, back to top">
+      <span class="mark" aria-hidden="true">FA</span>
+      <span><b>Faith Adedeji</b><span class="brand-sub">CRM and AI automation</span></span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#leaks">The leaks</a>
+      <a href="#demos">Demo builds</a>
+      <a href="#checker">Leak checker</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn small" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the free audit</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Now booking founding builds</span>
+      <h1>Every lead answered. <em>In under a minute.</em></h1>
+      <div class="lede">
+        <p>I build CRM and AI automation systems for real estate teams, so new enquiries get a reply while the buyer is still looking at the listing.</p>
+        <p>Your agents keep selling. The system handles the first reply, the missed calls, and the follow up that usually slips.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book a free 15 minute Lead Leak Audit <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#demos">See the demo builds</a>
+      </div>
+      <p class="micro">Free 15 minute call on Google Meet. No pitch deck.<br>You leave with your three biggest follow up leaks and the fix for each.</p>
+      <div class="proofrow" aria-label="What the system covers">
+        <div><b>&lt; 60 sec</b><span>First reply to every new enquiry</span></div>
+        <div><b>14 days</b><span>Of follow up, sent without chasing agents</span></div>
+        <div><b>1 system</b><span>Built in GoHighLevel around your current CRM</span></div>
+      </div>
+    </div>
+
+    <div class="sim">
+      <span class="sim-tag">Live demo. Lead control room</span>
+      <div class="phone" aria-label="Simulation of a new lead being answered in under a minute">
+        <div class="phone-head">
+          <div><b>New enquiry</b><span>Listing page, Saturday 11:42 am</span></div>
+          <div class="clock"><b id="simClock">0:00</b><span>Response time</span></div>
+        </div>
+        <div class="feed" id="simFeed" aria-live="polite">
+          <div class="msg in" data-step="0"><small>Buyer enquiry</small>Hi, is the 4 bed on Maple Drive still available? Could we see it this weekend?</div>
+          <div class="msg out" data-step="1"><small>Instant reply. Sent automatically</small>Hi Sarah, thanks for asking. Yes, Maple Drive is still available. Would Saturday afternoon or Sunday morning suit you better for a showing?</div>
+          <div class="msg alert" data-step="2"><small>Agent alert</small>New lead replied to. Sarah asked about Maple Drive and weekend showings. Full thread is in your pipeline, ready for you to pick up.</div>
+          <div class="msg in" data-step="3"><small>Buyer reply</small>Saturday afternoon works for us.</div>
+          <div class="msg out" data-step="4"><small>Showing prompt</small>Perfect. I have held Saturday at 2:30 pm for you. You will get a reminder before the showing, with the address and parking notes.</div>
+        </div>
+        <div class="sim-foot">
+          <div class="progress" aria-hidden="true"><i id="simBar"></i></div>
+          <button class="btn sim-btn" id="simBtn" type="button">Run the 60 second simulation</button>
+          <p class="sim-note" id="simNote">Watch what your buyer and your agent each see, step by step.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEAKS -->
+<section id="leaks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">01 / The problem</div>
+      <div>
+        <h2>Most teams do not have a lead problem. They have <em>five small leaks.</em></h2>
+        <div class="sec-sub">
+          <p>The enquiries are already coming in. They go quiet in the gaps between a busy agent, a missed call, and a follow up that never got sent.</p>
+          <p>Here is where it usually happens, and what closes each gap.</p>
+        </div>
+      </div>
+    </div>
+    <div class="leaks">
+      <div class="leak">
+        <div class="leak-no">1</div>
+        <div><h3>The first reply comes hours later</h3><p>A buyer enquires during a showing, a school run, or dinner. By the time someone replies, they have already booked with the agent who answered first.</p></div>
+        <p class="fix"><b>The fix</b>An instant, personal sounding reply goes out in under a minute, at any hour, and asks one simple question to start the conversation.</p>
+      </div>
+      <div class="leak">
+        <div class="leak-no">2</div>
+        <div><h3>Missed calls get no text back</h3><p>Agents miss calls in showings and meetings. Most callers never leave a voicemail, and there is no record of who tried to reach you.</p></div>
+        <p class="fix"><b>The fix</b>Every missed call gets an automatic text within seconds, so the caller can reply by message instead of calling the next team.</p>
+      </div>
+      <div class="leak">
+        <div class="leak-no">3</div>
+        <div><h3>Follow up stops after one or two tries</h3><p>Good intentions fade by day three. The lead who needed a week to decide hears nothing, then buys through someone else.</p></div>
+        <p class="fix"><b>The fix</b>A calm 14 day follow up sequence keeps the conversation warm and stops the moment the lead replies or books.</p>
+      </div>
+      <div class="leak">
+        <div class="leak-no">4</div>
+        <div><h3>Showings get booked, then forgotten</h3><p>No reminder, no address, no parking notes. The buyer runs late or does not show, and the slot is wasted.</p></div>
+        <p class="fix"><b>The fix</b>Automatic reminders go out before every showing, with the details the buyer needs and an easy way to reschedule.</p>
+      </div>
+      <div class="leak">
+        <div class="leak-no">5</div>
+        <div><h3>Old leads sit untouched in the CRM</h3><p>Hundreds of past enquiries who were not ready then. Nobody has time to work the list, so it quietly goes stale.</p></div>
+        <p class="fix"><b>The fix</b>A reactivation message works the old list in small batches and routes anyone who replies straight to an agent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section class="demos-sec" id="demos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">02 / Portfolio</div>
+      <div>
+        <h2>Three demo builds. <em>See exactly what you would get.</em></h2>
+        <div class="sec-sub">
+          <p>These are demo builds I created to show the work clearly. They are not client projects, and I will not dress them up as anything else.</p>
+          <p>Pick one and walk through it. Your version gets built around your listings, your wording, and your team.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-tabs" role="tablist" aria-label="Demo builds">
+      <button class="demo-tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0" type="button"><small>Demo build A</small><b>Instant Lead Response System</b></button>
+      <button class="demo-tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" type="button"><small>Demo build B</small><b>Missed Call Recovery Flow</b></button>
+      <button class="demo-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" type="button"><small>Demo build C</small><b>14 Day Follow Up and Old Lead Reactivation</b></button>
+    </div>
+
+    <div class="demo-panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+      <span class="demo-label">Demo build. Not client work</span>
+      <div class="demo-grid">
+        <div>
+          <h3>The enquiry gets answered before your agent even sees it.</h3>
+          <p>The problem is simple. A buyer asks about a home at 9 pm, and the first reply lands the next morning. The conversation is already cold.</p>
+          <p>This build replies in under a minute with a message that sounds like your team wrote it, then alerts the right agent with the full context.</p>
+          <h4>What your team receives</h4>
+          <ul class="gets">
+            <li>Instant reply workflow for website, portal, and ad enquiries</li>
+            <li>Agent alerts with the buyer name, listing, and message</li>
+            <li>A clean pipeline stage for every new lead</li>
+            <li>Showing prompts that offer two clear time options</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">The flow</h4>
+          <div class="flow" data-flow>
+            <div class="flow-step"><div class="flow-dot">1</div><div><b>Enquiry lands</b><p>From your website, a portal, or an ad form. It enters the pipeline straight away.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">2</div><div><b>Instant reply sends</b><p>A warm text and email go out in under a minute, using the buyer name and the listing they asked about.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">3</div><div><b>Agent gets alerted</b><p>The assigned agent gets a notification with the thread, so they can step in personally.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">4</div><div><b>Showing gets offered</b><p>If the buyer replies, the system offers showing times and sends reminders once booked.</p></div></div>
+          </div>
+          <div class="walk">
+            <p data-walk-text>Walk through it. Tap next and follow one enquiry from first click to booked showing.</p>
+            <div class="walk-row">
+              <button class="btn small" type="button" data-walk-btn>Start the walkthrough</button>
+              <span class="walk-count" data-walk-count>Step 0 of 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+      <span class="demo-label">Demo build. Not client work</span>
+      <div class="demo-grid">
+        <div>
+          <h3>Every missed call turns into a text conversation.</h3>
+          <p>Your agents cannot answer every call. Showings, closings, and family time all get in the way, and callers rarely try twice.</p>
+          <p>This build texts the caller back within seconds, apologises plainly, and gives them an easy way to keep talking by message.</p>
+          <h4>What your team receives</h4>
+          <ul class="gets">
+            <li>Missed call text back on your team number</li>
+            <li>Replies routed into one shared inbox</li>
+            <li>A log of every missed call and what happened next</li>
+            <li>Review requests after a good conversation or closing</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">The flow</h4>
+          <div class="flow" data-flow>
+            <div class="flow-step"><div class="flow-dot">1</div><div><b>Call goes unanswered</b><p>The agent is in a showing. The caller hangs up without leaving a message.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">2</div><div><b>Text back sends at once</b><p>Sorry we missed your call. Are you asking about a listing, or is there something we can help with by text?</p></div></div>
+            <div class="flow-step"><div class="flow-dot">3</div><div><b>Caller replies by text</b><p>The conversation continues in the shared inbox, where any team member can pick it up.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">4</div><div><b>Nothing falls through</b><p>If there is no reply, one gentle follow up goes out the next day, then it stops.</p></div></div>
+          </div>
+          <div class="walk">
+            <p data-walk-text>Walk through it. Tap next and follow one missed call to a saved conversation.</p>
+            <div class="walk-row">
+              <button class="btn small" type="button" data-walk-btn>Start the walkthrough</button>
+              <span class="walk-count" data-walk-count>Step 0 of 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <span class="demo-label">Demo build. Not client work</span>
+      <div class="demo-grid">
+        <div>
+          <h3>Follow up that keeps going, without sounding like a robot.</h3>
+          <p>Most leads are not ready on day one. They need a few useful touches over two weeks, and your agents do not have the hours to send them all by hand.</p>
+          <p>This build sends a calm sequence of texts and emails, stops the moment someone replies, and wakes up old leads in small, safe batches.</p>
+          <h4>What your team receives</h4>
+          <ul class="gets">
+            <li>A 14 day follow up sequence in your team voice</li>
+            <li>Automatic stop when a lead replies or books</li>
+            <li>Old lead reactivation sent in small batches</li>
+            <li>Hot replies flagged and routed to an agent at once</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">The flow</h4>
+          <div class="flow" data-flow>
+            <div class="flow-step"><div class="flow-dot">1</div><div><b>Day 1. Helpful, not pushy</b><p>A short message with one useful detail about the home or the area they asked about.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">2</div><div><b>Day 4. A simple question</b><p>Are you still looking in this area, or has your timeline changed? Easy to answer, easy to ignore.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">3</div><div><b>Day 9. Something new</b><p>A similar listing or a price change, only when there is something genuinely worth sharing.</p></div></div>
+            <div class="flow-step"><div class="flow-dot">4</div><div><b>Day 14. A clean close</b><p>One last note that leaves the door open. After that, the sequence ends and the lead rests.</p></div></div>
+          </div>
+          <div class="walk">
+            <p data-walk-text>Walk through it. Tap next and see how two weeks of follow up actually reads.</p>
+            <div class="walk-row">
+              <button class="btn small" type="button" data-walk-btn>Start the walkthrough</button>
+              <span class="walk-count" data-walk-count>Step 0 of 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h3>Want this mapped to your team?</h3>
+        <p>The free audit looks at your current follow up and shows you which of these builds would help first. Fifteen minutes, no obligation.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the free audit <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKER -->
+<section id="checker">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">03 / Self check</div>
+      <div>
+        <h2>The Lead Leak Checker. <em>Five honest questions.</em></h2>
+        <div class="sec-sub">
+          <p>Answer the way things work on a busy week, not a perfect one. Your score counts the gaps, nothing more.</p>
+        </div>
+      </div>
+    </div>
+    <div class="checker">
+      <div id="questions">
+        <div class="q" data-q>
+          <p><span>Question 1 of 5</span>Does every new enquiry get a reply within five minutes, even after hours?</p>
+          <div class="q-opts"><button type="button" aria-pressed="false" data-val="0">Yes, always</button><button type="button" aria-pressed="false" data-val="1">Not really</button></div>
+        </div>
+        <div class="q" data-q>
+          <p><span>Question 2 of 5</span>When an agent misses a call, does the caller get a text back straight away?</p>
+          <div class="q-opts"><button type="button" aria-pressed="false" data-val="0">Yes, always</button><button type="button" aria-pressed="false" data-val="1">Not really</button></div>
+        </div>
+        <div class="q" data-q>
+          <p><span>Question 3 of 5</span>Does follow up keep going for at least two weeks if a lead goes quiet?</p>
+          <div class="q-opts"><button type="button" aria-pressed="false" data-val="0">Yes, always</button><button type="button" aria-pressed="false" data-val="1">Not really</button></div>
+        </div>
+        <div class="q" data-q>
+          <p><span>Question 4 of 5</span>Do buyers get automatic reminders before every showing?</p>
+          <div class="q-opts"><button type="button" aria-pressed="false" data-val="0">Yes, always</button><button type="button" aria-pressed="false" data-val="1">Not really</button></div>
+        </div>
+        <div class="q" data-q>
+          <p><span>Question 5 of 5</span>Has anyone worked your old leads in the last 90 days?</p>
+          <div class="q-opts"><button type="button" aria-pressed="false" data-val="0">Yes, we have</button><button type="button" aria-pressed="false" data-val="1">Not really</button></div>
+        </div>
+      </div>
+      <aside class="score-card" aria-live="polite">
+        <small>Your leak score</small>
+        <div class="score-big"><span id="scoreNum">0</span> / 5</div>
+        <div class="score-bar" id="scoreBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="scoreText">Answer the five questions and your score will appear here.</p>
+        <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Get my leaks mapped for free</a>
+        <p class="score-note">This is a simple self check, not a revenue estimate. The audit looks at your real setup before anyone talks about fixes.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">04 / Process</div>
+      <div>
+        <h2>Simple to start. <em>Easy on your team.</em></h2>
+        <div class="sec-sub"><p>You do not need a new CRM or a week of training. The system is built around the tools you already run, and your agents only learn the parts they touch.</p></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">Step 1</span><span class="tag">Free</span><h3>Lead Leak Audit</h3><p>A 15 minute call. We look at how enquiries, calls, and follow up work today, and where they slip.</p></div>
+      <div class="step"><span class="n">Step 2</span><h3>Map the leaks</h3><p>You get a clear plan. The three biggest gaps, the exact fix for each, and what it costs. No surprises later.</p></div>
+      <div class="step"><span class="n">Step 3</span><h3>Build the system</h3><p>I build the pipelines, workflows, and messages in GoHighLevel, in your team voice, around your current CRM.</p></div>
+      <div class="step"><span class="n">Step 4</span><h3>Test with your team</h3><p>We run real test enquiries through it together, read every message, and adjust the wording until it sounds right.</p></div>
+      <div class="step"><span class="n">Step 5</span><h3>Launch and refine</h3><p>The system goes live. We watch the first replies together and tune anything that needs it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">05 / Pricing</div>
+      <div>
+        <h2>Clear pricing. <em>No quote games.</em></h2>
+        <div class="sec-sub">
+          <p>Most teams start with the Lead Leak Fix. It covers the gaps that cost you replies first, without rebuilding everything at once.</p>
+        </div>
+      </div>
+    </div>
+    <div class="plans">
+      <article class="plan featured">
+        <span class="rec">Recommended start</span>
+        <h3>Lead Leak Fix</h3>
+        <p class="for">The full first response and follow up system for one team.</p>
+        <div class="price">$650</div>
+        <p class="list-price">List price <s>$1,500</s>. Founding rate, see below.</p>
+        <ul>
+          <li>Instant reply to every new enquiry</li>
+          <li>Missed call text back</li>
+          <li>14 day follow up sequence</li>
+          <li>Showing reminders</li>
+          <li>Agent alerts and a clean pipeline</li>
+          <li>Tested live with your team before launch</li>
+        </ul>
+        <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Start with the free audit</a>
+      </article>
+      <article class="plan">
+        <h3>Quick Win</h3>
+        <p class="for">One leak fixed fast, when you want to start small.</p>
+        <div class="price">$300</div>
+        <p class="list-price">One time build.</p>
+        <ul>
+          <li>Pick one flow, such as missed call text back</li>
+          <li>Built and tested with you</li>
+          <li>A simple guide for your team</li>
+        </ul>
+        <a class="btn ghost" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the free audit</a>
+      </article>
+      <article class="plan">
+        <h3>Team System</h3>
+        <p class="for">The wider build for teams with more agents and sources.</p>
+        <div class="price">$1,250</div>
+        <p class="list-price">One time build.</p>
+        <ul>
+          <li>Everything in the Lead Leak Fix</li>
+          <li>Old lead reactivation</li>
+          <li>Review requests after closings</li>
+          <li>Routing rules for multiple agents</li>
+        </ul>
+        <a class="btn ghost" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the free audit</a>
+      </article>
+      <article class="plan">
+        <h3>Care Plan</h3>
+        <p class="for">Ongoing tweaks once your system is live.</p>
+        <div class="price">$197<small> / month</small></div>
+        <p class="list-price">Optional. Cancel any time.</p>
+        <ul>
+          <li>Message and workflow adjustments</li>
+          <li>New listing and campaign flows</li>
+          <li>A monthly check on what is working</li>
+        </ul>
+        <a class="btn ghost" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the free audit</a>
+      </article>
+    </div>
+
+    <div class="founding">
+      <div class="stamp">Founding builds<br>First 2 teams</div>
+      <div>
+        <h3>An honest note on where I am starting from.</h3>
+        <p>I am taking my first founding builds now, and I would rather say that plainly than invent a client list. The demo builds above show the work. The founding rate is how the first teams get in.</p>
+        <p>The Lead Leak Fix is $650 instead of the $1,500 list price for the first 2 builds booked by December 31, 2026. In exchange, I ask for a testimonial and permission to share an anonymized case study once your system is live.</p>
+        <p>A $325 deposit books your build slot, with the balance due at launch. You work directly with me the whole way through, and your build gets my full attention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">06 / Questions</div>
+      <div>
+        <h2>The questions team leaders <em>usually ask first.</em></h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do we have to replace our CRM?</summary>
+        <div class="a">
+          <p>No. The system is built in GoHighLevel around the CRM your team already runs, and we map how enquiries move between the two during the audit.</p>
+          <p>If your current setup can handle a flow natively, we use that. The goal is fewer gaps, not more software.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How much of my team time does setup take?</summary>
+        <div class="a">
+          <p>Very little. Plan on the 15 minute audit, one short session to approve message wording, and a live test where we send test enquiries through together.</p>
+          <p>I handle the building. Your agents only need to know where alerts land and how to pick up a conversation.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What actually happens on the audit call?</summary>
+        <div class="a">
+          <p>We walk through how a new enquiry, a missed call, and a quiet lead are handled today. I ask plain questions and take notes.</p>
+          <p>You leave with the three biggest leaks in your follow up and the exact fix for each. If a build makes sense, I will say which one and what it costs. If it does not, I will say that too.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Will the AI messages sound robotic?</summary>
+        <div class="a">
+          <p>They are written in your team voice and approved by you before anything goes live. Short, warm, and specific to the listing the buyer asked about.</p>
+          <p>The automation starts the conversation and keeps it warm. Your agents take over the moment a real conversation begins.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What happens after launch?</summary>
+        <div class="a">
+          <p>We watch the first real replies together and tune the wording or timing where needed. You get a simple guide your team can follow.</p>
+          <p>If you want ongoing tweaks and new flows each month, the Care Plan covers that at $197 per month. It is optional, and you can cancel any time.</p>
+        </div>
+      </details>
+    </div>
+    <div style="margin-top:40px">
+      <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book a free 15 minute Lead Leak Audit <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="book">
+  <div class="wrap final-in">
+    <div>
+      <div class="sec-no" style="margin-bottom:22px">07 / Next step</div>
+      <h2>Fifteen minutes. <em>Three leaks named.</em> A clear fix for each.</h2>
+      <div class="sec-sub">
+        <p>Bring your current follow up as it is. No need to tidy anything up first.</p>
+        <p>We will look at it together, and you will know exactly what to fix first, whether we work together or not.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book my free Lead Leak Audit <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <p class="micro" style="color:#a9b3a4">15 minutes on Google Meet. Pick a time that suits your day.</p>
+    </div>
+    <div class="leave">
+      <h3>What you leave the call with</h3>
+      <ol>
+        <li><div><b>Your three biggest leaks</b><span>Named plainly, in the order they cost you replies.</span></div></li>
+        <li><div><b>The exact fix for each one</b><span>What gets built, in what order, and what it costs.</span></div></li>
+        <li><div><b>A straight answer on fit</b><span>If a build is not right for your team yet, you will hear that on the call.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <b style="color:#f2ecdd">Faith Adedeji</b><br>
+      CRM and AI automation for real estate teams. Built in GoHighLevel.
+    </div>
+    <div>
+      <a href="https://www.linkedin.com/in/faith-adedeji-070777283/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      &nbsp;&nbsp;·&nbsp;&nbsp;
+      <a href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the free audit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="txt"><b>Free 15 minute Lead Leak Audit</b><span>Founding rate ends December 31, 2026</span></div>
+  <a class="btn" href="https://calendly.com/adedejifaith409/lead-leak-audit" target="_blank" rel="noopener">Book the audit</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Hero simulation */
+  var msgs = Array.prototype.slice.call(document.querySelectorAll("#simFeed .msg"));
+  var clock = document.getElementById("simClock");
+  var bar = document.getElementById("simBar");
+  var btn = document.getElementById("simBtn");
+  var note = document.getElementById("simNote");
+  var times = [0, 38, 41, 52, 58];
+  var labels = [
+    "A buyer enquires on a Saturday. Your agents are in showings.",
+    "The system replies in 38 seconds, in your team voice.",
+    "Your agent gets the alert with the full thread attached.",
+    "The buyer replies while the home is still fresh in mind.",
+    "Showing offered and held, with a reminder on the way. All inside a minute."
+  ];
+  var timers = [];
+  function fmt(s){ return "0:" + (s < 10 ? "0" + s : s); }
+  function resetSim(){
+    timers.forEach(clearTimeout); timers = [];
+    msgs.forEach(function(m){ m.classList.remove("show"); });
+    clock.textContent = "0:00"; bar.style.width = "0%";
+  }
+  function runSim(){
+    resetSim();
+    btn.textContent = "Running the simulation";
+    btn.disabled = true;
+    var stepDelay = reduced ? 60 : 1150;
+    msgs.forEach(function(m, i){
+      timers.push(setTimeout(function(){
+        m.classList.add("show");
+        clock.textContent = fmt(times[i]);
+        bar.style.width = ((i + 1) / msgs.length * 100) + "%";
+        note.textContent = labels[i];
+        if(i === msgs.length - 1){
+          btn.disabled = false;
+          btn.textContent = "Run it again";
+        }
+      }, 250 + i * stepDelay));
+    });
+  }
+  btn.addEventListener("click", runSim);
+  /* Show the finished state if the visitor never runs it, after a pause */
+  timers.push(setTimeout(function(){
+    if(!msgs[0].classList.contains("show")){ runSim(); }
+  }, 1400));
+
+  /* Demo tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".demo-tab"));
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t, j){
+        t.setAttribute("aria-selected", j === i ? "true" : "false");
+        document.getElementById("panel-" + j).hidden = j !== i;
+      });
+    });
+  });
+
+  /* Demo walkthroughs */
+  document.querySelectorAll(".demo-panel").forEach(function(panel){
+    var steps = Array.prototype.slice.call(panel.querySelectorAll(".flow-step"));
+    var wbtn = panel.querySelector("[data-walk-btn]");
+    var wtext = panel.querySelector("[data-walk-text]");
+    var wcount = panel.querySelector("[data-walk-count]");
+    var intro = wtext.textContent;
+    var idx = -1;
+    wbtn.addEventListener("click", function(){
+      idx += 1;
+      if(idx >= steps.length){
+        idx = -1;
+        steps.forEach(function(s){ s.classList.remove("on"); });
+        wtext.textContent = intro;
+        wcount.textContent = "Step 0 of " + steps.length;
+        wbtn.textContent = "Start the walkthrough";
+        return;
+      }
+      steps.forEach(function(s, j){ s.classList.toggle("on", j <= idx); });
+      var title = steps[idx].querySelector("b").textContent;
+      var body = steps[idx].querySelector("p").textContent;
+      wtext.textContent = title + ". " + body;
+      wcount.textContent = "Step " + (idx + 1) + " of " + steps.length;
+      wbtn.textContent = idx === steps.length - 1 ? "Start over" : "Next step";
+    });
+  });
+
+  /* Leak checker */
+  var questions = Array.prototype.slice.call(document.querySelectorAll("[data-q]"));
+  var answers = questions.map(function(){ return null; });
+  var scoreNum = document.getElementById("scoreNum");
+  var scoreText = document.getElementById("scoreText");
+  var bars = Array.prototype.slice.call(document.querySelectorAll("#scoreBar i"));
+  var verdicts = [
+    "No gaps showing. Your follow up looks tight on paper. The audit can still check how it holds up on a busy week.",
+    "One gap. That is usually a quick fix, and it is the kind of thing the Quick Win build covers.",
+    "Two gaps. Worth fixing before they compound. The audit will show you which one to close first.",
+    "Three gaps. This is where enquiries quietly go cold. The Lead Leak Fix was built for exactly this picture.",
+    "Four gaps. Your team is likely working hard and still losing replies in the gaps. The audit will map the order to fix them.",
+    "Five gaps. Do not worry, this is the most common picture I see, and it is very fixable. Start with the free audit and we will map it together."
+  ];
+  function updateScore(){
+    var answered = answers.filter(function(a){ return a !== null; }).length;
+    var score = answers.reduce(function(sum, a){ return sum + (a || 0); }, 0);
+    scoreNum.textContent = score;
+    bars.forEach(function(b, i){ b.classList.toggle("on", i < score); });
+    if(answered === 0){
+      scoreText.textContent = "Answer the five questions and your score will appear here.";
+    } else if(answered < questions.length){
+      scoreText.textContent = "So far, " + score + (score === 1 ? " gap" : " gaps") + " showing. " + (questions.length - answered) + " more to answer.";
+    } else {
+      scoreText.textContent = verdicts[score];
+    }
+  }
+  questions.forEach(function(q, qi){
+    var opts = Array.prototype.slice.call(q.querySelectorAll("button"));
+    opts.forEach(function(opt){
+      opt.addEventListener("click", function(){
+        opts.forEach(function(o){ o.setAttribute("aria-pressed", o === opt ? "true" : "false"); });
+        answers[qi] = parseInt(opt.getAttribute("data-val"), 10);
+        updateScore();
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
